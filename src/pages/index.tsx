@@ -1,19 +1,13 @@
 'use client'
 import Head from 'next/head'
-import Button from '@mui/material/Button'
-import axios from 'axios'
-import { useEffect } from 'react'
+import { useTheme } from '@emotion/react'
+import { Typography } from '@mui/material'
+import { useSettings } from 'src/hooks/useSettings'
 
 export default function Home() {
-  const fetchApiUser = async () => {
-    await axios.get("https://api-shop-lks2.onrender.com/api/users?limit=10&page=1&order=created%20asc").then((res) => {
-      console.log("res", res.data)
-    }) 
-  }
-
-  useEffect(() => {
-    fetchApiUser()
-  }, [])
+  const theme = useTheme()
+  const settings = useSettings()
+  console.log("them", {theme, settings})
 
   return (
     <>
@@ -23,7 +17,7 @@ export default function Home() {
         <meta name='viewport' content='width=device-width, initial-scale=1' />
         <link rel='icon' href='/favicon.ico' />
       </Head>
-      <Button variant='contained'>Hello world Update</Button>
+      <Typography>Hello world Update</Typography>
     </>
   )
 }
